@@ -18,7 +18,6 @@ public final class SpeechToVideoParams {
   private final Integer numInferenceSteps;
   private final Double guidanceScale;
   private final Double shift;
-  private final Boolean enableSafetyChecker;
 
   private SpeechToVideoParams(Builder builder) {
     this.model = builder.model;
@@ -34,7 +33,6 @@ public final class SpeechToVideoParams {
     this.numInferenceSteps = builder.numInferenceSteps;
     this.guidanceScale = builder.guidanceScale;
     this.shift = builder.shift;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
   }
 
   /** Creates a new SpeechToVideoParams builder. */
@@ -63,7 +61,6 @@ public final class SpeechToVideoParams {
     raw.put("num_inference_steps", numInferenceSteps);
     raw.put("guidance_scale", guidanceScale);
     raw.put("shift", shift);
-    raw.put("enable_safety_checker", enableSafetyChecker);
     return WanParamUtils.compact(raw);
   }
 
@@ -82,7 +79,6 @@ public final class SpeechToVideoParams {
     private Integer numInferenceSteps;
     private Double guidanceScale;
     private Double shift;
-    private Boolean enableSafetyChecker;
 
     private Builder() {}
 
@@ -167,12 +163,6 @@ public final class SpeechToVideoParams {
     /** Sets the noise schedule shift. */
     public Builder shift(double value) {
       this.shift = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

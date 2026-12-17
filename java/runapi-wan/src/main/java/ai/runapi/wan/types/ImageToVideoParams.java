@@ -18,7 +18,6 @@ public final class ImageToVideoParams {
   private final Boolean enablePromptExpansion;
   private final Integer seed;
   private final String acceleration;
-  private final Boolean enableSafetyChecker;
   private final Boolean watermark;
   private final Boolean audio;
   private final Boolean multiShots;
@@ -40,7 +39,6 @@ public final class ImageToVideoParams {
     this.enablePromptExpansion = builder.enablePromptExpansion;
     this.seed = builder.seed;
     this.acceleration = builder.acceleration;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.watermark = builder.watermark;
     this.audio = builder.audio;
     this.multiShots = builder.multiShots;
@@ -75,7 +73,6 @@ public final class ImageToVideoParams {
     raw.put("enable_prompt_expansion", enablePromptExpansion);
     raw.put("seed", seed);
     raw.put("acceleration", acceleration);
-    raw.put("enable_safety_checker", enableSafetyChecker);
     raw.put("watermark", watermark);
     raw.put("audio", audio);
     raw.put("multi_shots", multiShots);
@@ -100,7 +97,6 @@ public final class ImageToVideoParams {
     private Boolean enablePromptExpansion;
     private Integer seed;
     private String acceleration;
-    private Boolean enableSafetyChecker;
     private Boolean watermark;
     private Boolean audio;
     private Boolean multiShots;
@@ -197,12 +193,6 @@ public final class ImageToVideoParams {
     /** Sets the acceleration mode. */
     public Builder acceleration(String value) {
       this.acceleration = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

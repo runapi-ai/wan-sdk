@@ -10,7 +10,6 @@ public final class AnimateParams {
   private final String referenceVideoUrl;
   private final String callbackUrl;
   private final String outputResolution;
-  private final Boolean enableSafetyChecker;
 
   private AnimateParams(Builder builder) {
     this.model = builder.model;
@@ -18,7 +17,6 @@ public final class AnimateParams {
     this.referenceVideoUrl = builder.referenceVideoUrl;
     this.callbackUrl = builder.callbackUrl;
     this.outputResolution = builder.outputResolution;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
   }
 
   /** Creates a new AnimateParams builder. */
@@ -39,7 +37,6 @@ public final class AnimateParams {
     raw.put("reference_video_url", referenceVideoUrl);
     raw.put("callback_url", callbackUrl);
     raw.put("output_resolution", outputResolution);
-    raw.put("enable_safety_checker", enableSafetyChecker);
     return WanParamUtils.compact(raw);
   }
 
@@ -50,7 +47,6 @@ public final class AnimateParams {
     private String referenceVideoUrl;
     private String callbackUrl;
     private String outputResolution;
-    private Boolean enableSafetyChecker;
 
     private Builder() {}
 
@@ -87,12 +83,6 @@ public final class AnimateParams {
     /** Sets the output resolution. */
     public Builder outputResolution(String value) {
       this.outputResolution = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

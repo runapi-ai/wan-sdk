@@ -21,7 +21,6 @@ public final class TextToVideoParams {
   private final Boolean enablePromptExpansion;
   private final Integer seed;
   private final String acceleration;
-  private final Boolean enableSafetyChecker;
   private final Boolean watermark;
   private final String backgroundAudioUrl;
   private final Boolean multiShots;
@@ -42,7 +41,6 @@ public final class TextToVideoParams {
     this.enablePromptExpansion = builder.enablePromptExpansion;
     this.seed = builder.seed;
     this.acceleration = builder.acceleration;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.watermark = builder.watermark;
     this.backgroundAudioUrl = builder.backgroundAudioUrl;
     this.multiShots = builder.multiShots;
@@ -76,7 +74,6 @@ public final class TextToVideoParams {
     raw.put("enable_prompt_expansion", enablePromptExpansion);
     raw.put("seed", seed);
     raw.put("acceleration", acceleration);
-    raw.put("enable_safety_checker", enableSafetyChecker);
     raw.put("watermark", watermark);
     raw.put("background_audio_url", backgroundAudioUrl);
     raw.put("multi_shots", multiShots);
@@ -100,7 +97,6 @@ public final class TextToVideoParams {
     private Boolean enablePromptExpansion;
     private Integer seed;
     private String acceleration;
-    private Boolean enableSafetyChecker;
     private Boolean watermark;
     private String backgroundAudioUrl;
     private Boolean multiShots;
@@ -206,12 +202,6 @@ public final class TextToVideoParams {
     /** Sets the acceleration mode. */
     public Builder acceleration(String value) {
       this.acceleration = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

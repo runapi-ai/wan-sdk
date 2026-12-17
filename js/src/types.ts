@@ -137,8 +137,6 @@ export interface TextToVideoParams {
   /** Random seed for reproducible results. Not supported by wan-2.6-text-to-video. */
   seed?: number;
   acceleration?: string;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   /** Add watermark to output (2.7 only). */
   watermark?: boolean;
   /** Background audio URL overlaid on the video (2.7 only). */
@@ -177,8 +175,6 @@ export interface ImageToVideoParams {
   /** Random seed for reproducible results. Not supported by wan-2.6 image-to-video models. */
   seed?: number;
   acceleration?: string;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   /** Add watermark to output (2.7 only). */
   watermark?: boolean;
   /** Generate synchronized audio (flash only). */
@@ -221,8 +217,6 @@ export interface SpeechToVideoParams {
   guidance_scale?: number;
   /** Noise schedule shift factor. */
   shift?: number;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
 }
 
 /**
@@ -239,8 +233,6 @@ export interface AnimateParams {
   /** Webhook URL for async completion notifications. */
   callback_url?: string;
   output_resolution?: string;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
 }
 
 /**
@@ -277,8 +269,6 @@ export interface TextToImageParams {
   watermark?: boolean;
   /** Random seed for reproducible results. */
   seed?: number;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   /** Source image URLs. When set, enables image editing mode. */
   source_image_urls?: string[];
   /** Color palette constraints to guide the output palette. */
@@ -318,8 +308,6 @@ export interface EditVideoParams {
   watermark?: boolean;
   /** Random seed for reproducible results. */
   seed?: number;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   /** Generate synchronized audio (flash only). */
   audio?: boolean;
   /** Controls whether the generated video uses multiple shots with transitions instead of one continuous shot. */
