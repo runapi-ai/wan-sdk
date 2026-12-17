@@ -17,7 +17,6 @@ public final class TextToImageParams {
   private final Boolean thinkingMode;
   private final Boolean watermark;
   private final Integer seed;
-  private final Boolean enableSafetyChecker;
   private final List<String> sourceImageUrls;
   private final List<ColorPaletteItem> colorPalette;
   private final List<BoundingBoxGroup> bboxList;
@@ -33,7 +32,6 @@ public final class TextToImageParams {
     this.thinkingMode = builder.thinkingMode;
     this.watermark = builder.watermark;
     this.seed = builder.seed;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.sourceImageUrls = WanParamUtils.strings(builder.sourceImageUrls);
     this.colorPalette = WanParamUtils.list(builder.colorPalette);
     this.bboxList = WanParamUtils.list(builder.bboxList);
@@ -62,7 +60,6 @@ public final class TextToImageParams {
     raw.put("thinking_mode", thinkingMode);
     raw.put("watermark", watermark);
     raw.put("seed", seed);
-    raw.put("enable_safety_checker", enableSafetyChecker);
     raw.put("source_image_urls", sourceImageUrls);
     raw.put("color_palette", colorPaletteToMaps(colorPalette));
     raw.put("bbox_list", boundingBoxGroupsToLists(bboxList));
@@ -103,7 +100,6 @@ public final class TextToImageParams {
     private Boolean thinkingMode;
     private Boolean watermark;
     private Integer seed;
-    private Boolean enableSafetyChecker;
     private List<String> sourceImageUrls;
     private List<ColorPaletteItem> colorPalette;
     private List<BoundingBoxGroup> bboxList;
@@ -179,12 +175,6 @@ public final class TextToImageParams {
     /** Sets the random seed. */
     public Builder seed(int value) {
       this.seed = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

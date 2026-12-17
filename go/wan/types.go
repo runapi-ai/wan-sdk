@@ -71,10 +71,10 @@ type Image struct {
 // AsyncTaskResponse carries the task ID, lifecycle status, and any error message
 // for all Wan async operations. Embed this in endpoint-specific responses.
 type AsyncTaskResponse struct {
-	Usage *core.TaskUsage `json:"usage,omitempty"`
-	ID     string `json:"id"`
-	Status string `json:"status"`
-	Error  string `json:"error,omitempty"`
+	Usage  *core.TaskUsage `json:"usage,omitempty"`
+	ID     string          `json:"id"`
+	Status string          `json:"status"`
+	Error  string          `json:"error,omitempty"`
 }
 
 func (r AsyncTaskResponse) GetID() string     { return r.ID }
@@ -115,7 +115,6 @@ type TextToVideoParams struct {
 	EnablePromptExpansion *bool    `json:"enable_prompt_expansion,omitempty" help:"optional; auto-expand prompt"`
 	Seed                  *int     `json:"seed,omitempty" help:"optional; random seed; unsupported by wan-2.6-text-to-video"`
 	Acceleration          string   `json:"acceleration,omitempty" help:"optional; acceleration mode"`
-	EnableSafetyChecker   *bool    `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
 	Watermark             *bool    `json:"watermark,omitempty" help:"optional; add watermark (2-7 only)"`
 	BackgroundAudioURL    string   `json:"background_audio_url,omitempty" help:"optional; background audio URL (2-7 only)"`
 	MultiShots            *bool    `json:"multi_shots,omitempty" help:"optional; controls whether the generated video uses multiple shots with transitions instead of one continuous shot"`
@@ -139,7 +138,6 @@ type ImageToVideoParams struct {
 	EnablePromptExpansion *bool  `json:"enable_prompt_expansion,omitempty" help:"optional; auto-expand prompt"`
 	Seed                  *int   `json:"seed,omitempty" help:"optional; random seed; unsupported by wan-2.6 image-to-video models"`
 	Acceleration          string `json:"acceleration,omitempty" help:"optional; acceleration mode"`
-	EnableSafetyChecker   *bool  `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
 	Watermark             *bool  `json:"watermark,omitempty" help:"optional; add watermark (2-7 only)"`
 	Audio                 *bool  `json:"audio,omitempty" help:"optional; generate audio (flash only)"`
 	MultiShots            *bool  `json:"multi_shots,omitempty" help:"optional; controls whether the generated video uses multiple shots with transitions instead of one continuous shot"`
@@ -152,20 +150,19 @@ type ImageToVideoParams struct {
 // Drives a portrait image with speech audio to produce a talking-head video.
 // SourceImageURL and SourceAudioURL are both required.
 type SpeechToVideoParams struct {
-	Model               string   `json:"model" help:"required; model slug"`
-	SourceImageURL      string   `json:"source_image_url" help:"required; portrait source image URL"`
-	SourceAudioURL      string   `json:"source_audio_url" help:"required; driving speech audio URL"`
-	Prompt              string   `json:"prompt,omitempty" help:"optional; additional description prompt"`
-	CallbackURL         string   `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
-	NumFrames           *int     `json:"num_frames,omitempty" help:"optional; number of output frames"`
-	FramesPerSecond     *int     `json:"frames_per_second,omitempty" help:"optional; frames per second"`
-	OutputResolution    string   `json:"output_resolution,omitempty" help:"optional; output resolution"`
-	NegativePrompt      string   `json:"negative_prompt,omitempty" help:"optional; what to avoid"`
-	Seed                *int     `json:"seed,omitempty" help:"optional; random seed"`
-	NumInferenceSteps   *int     `json:"num_inference_steps,omitempty" help:"optional; denoising steps"`
-	GuidanceScale       *float64 `json:"guidance_scale,omitempty" help:"optional; classifier-free guidance scale"`
-	Shift               *float64 `json:"shift,omitempty" help:"optional; noise shift"`
-	EnableSafetyChecker *bool    `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
+	Model             string   `json:"model" help:"required; model slug"`
+	SourceImageURL    string   `json:"source_image_url" help:"required; portrait source image URL"`
+	SourceAudioURL    string   `json:"source_audio_url" help:"required; driving speech audio URL"`
+	Prompt            string   `json:"prompt,omitempty" help:"optional; additional description prompt"`
+	CallbackURL       string   `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
+	NumFrames         *int     `json:"num_frames,omitempty" help:"optional; number of output frames"`
+	FramesPerSecond   *int     `json:"frames_per_second,omitempty" help:"optional; frames per second"`
+	OutputResolution  string   `json:"output_resolution,omitempty" help:"optional; output resolution"`
+	NegativePrompt    string   `json:"negative_prompt,omitempty" help:"optional; what to avoid"`
+	Seed              *int     `json:"seed,omitempty" help:"optional; random seed"`
+	NumInferenceSteps *int     `json:"num_inference_steps,omitempty" help:"optional; denoising steps"`
+	GuidanceScale     *float64 `json:"guidance_scale,omitempty" help:"optional; classifier-free guidance scale"`
+	Shift             *float64 `json:"shift,omitempty" help:"optional; noise shift"`
 }
 
 // AnimateParams configures motion-transfer animation.
@@ -173,12 +170,11 @@ type SpeechToVideoParams struct {
 // Use wan-2.2-animate-move to preserve the subject and animate its motion, or
 // wan-2.2-animate-replace to replace the subject with the reference video's subject.
 type AnimateParams struct {
-	Model               string `json:"model" help:"required; model slug"`
-	SourceImageURL      string `json:"source_image_url" help:"required; character or subject image URL"`
-	ReferenceVideoURL   string `json:"reference_video_url" help:"required; motion reference video URL"`
-	CallbackURL         string `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
-	OutputResolution    string `json:"output_resolution,omitempty" help:"optional; output resolution"`
-	EnableSafetyChecker *bool  `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
+	Model             string `json:"model" help:"required; model slug"`
+	SourceImageURL    string `json:"source_image_url" help:"required; character or subject image URL"`
+	ReferenceVideoURL string `json:"reference_video_url" help:"required; motion reference video URL"`
+	CallbackURL       string `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
+	OutputResolution  string `json:"output_resolution,omitempty" help:"optional; output resolution"`
 }
 
 // ColorPaletteItem constrains image generation to a specific color.
@@ -192,20 +188,19 @@ type ColorPaletteItem struct {
 // ThinkingMode enables enhanced prompt reasoning and is only available with the Pro model.
 // SourceImageURLs enables image editing mode where the prompt describes changes to apply.
 type TextToImageParams struct {
-	Model               string             `json:"model" help:"required; model slug"`
-	Prompt              string             `json:"prompt" help:"required; text prompt describing the image"`
-	CallbackURL         string             `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
-	AspectRatio         string             `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio"`
-	OutputResolution    string             `json:"output_resolution,omitempty" help:"optional; output resolution"`
-	OutputCount         *int               `json:"output_count,omitempty" help:"optional; number of generated images"`
-	EnableSequential    *bool              `json:"enable_sequential,omitempty" help:"optional; sequential generation mode"`
-	ThinkingMode        *bool              `json:"thinking_mode,omitempty" help:"optional; enhanced reasoning mode (pro only)"`
-	Watermark           *bool              `json:"watermark,omitempty" help:"optional; add watermark"`
-	Seed                *int               `json:"seed,omitempty" help:"optional; random seed"`
-	EnableSafetyChecker *bool              `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
-	SourceImageURLs     []string           `json:"source_image_urls,omitempty" help:"optional; source image URLs for image editing"`
-	ColorPalette        []ColorPaletteItem `json:"color_palette,omitempty" help:"optional; color palette constraints"`
-	BboxList            []interface{}      `json:"bbox_list,omitempty" help:"optional; bounding box constraints"`
+	Model            string             `json:"model" help:"required; model slug"`
+	Prompt           string             `json:"prompt" help:"required; text prompt describing the image"`
+	CallbackURL      string             `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
+	AspectRatio      string             `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio"`
+	OutputResolution string             `json:"output_resolution,omitempty" help:"optional; output resolution"`
+	OutputCount      *int               `json:"output_count,omitempty" help:"optional; number of generated images"`
+	EnableSequential *bool              `json:"enable_sequential,omitempty" help:"optional; sequential generation mode"`
+	ThinkingMode     *bool              `json:"thinking_mode,omitempty" help:"optional; enhanced reasoning mode (pro only)"`
+	Watermark        *bool              `json:"watermark,omitempty" help:"optional; add watermark"`
+	Seed             *int               `json:"seed,omitempty" help:"optional; random seed"`
+	SourceImageURLs  []string           `json:"source_image_urls,omitempty" help:"optional; source image URLs for image editing"`
+	ColorPalette     []ColorPaletteItem `json:"color_palette,omitempty" help:"optional; color palette constraints"`
+	BboxList         []interface{}      `json:"bbox_list,omitempty" help:"optional; bounding box constraints"`
 }
 
 // EditVideoParams configures video editing with a text prompt.
@@ -226,7 +221,6 @@ type EditVideoParams struct {
 	EnablePromptExpansion *bool    `json:"enable_prompt_expansion,omitempty" help:"optional; auto-expand prompt"`
 	Watermark             *bool    `json:"watermark,omitempty" help:"optional; add watermark"`
 	Seed                  *int     `json:"seed,omitempty" help:"optional; random seed"`
-	EnableSafetyChecker   *bool    `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
 	Audio                 *bool    `json:"audio,omitempty" help:"required for 2-6 flash; generate audio (flash only)"`
 	MultiShots            *bool    `json:"multi_shots,omitempty" help:"optional; controls whether the generated video uses multiple shots with transitions instead of one continuous shot"`
 }

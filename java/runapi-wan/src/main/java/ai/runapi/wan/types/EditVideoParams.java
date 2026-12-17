@@ -20,7 +20,6 @@ public final class EditVideoParams {
   private final Boolean enablePromptExpansion;
   private final Boolean watermark;
   private final Integer seed;
-  private final Boolean enableSafetyChecker;
   private final Boolean audio;
   private final Boolean multiShots;
 
@@ -39,7 +38,6 @@ public final class EditVideoParams {
     this.enablePromptExpansion = builder.enablePromptExpansion;
     this.watermark = builder.watermark;
     this.seed = builder.seed;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.audio = builder.audio;
     this.multiShots = builder.multiShots;
   }
@@ -71,7 +69,6 @@ public final class EditVideoParams {
     raw.put("enable_prompt_expansion", enablePromptExpansion);
     raw.put("watermark", watermark);
     raw.put("seed", seed);
-    raw.put("enable_safety_checker", enableSafetyChecker);
     raw.put("audio", audio);
     raw.put("multi_shots", multiShots);
     return WanParamUtils.compact(raw);
@@ -93,7 +90,6 @@ public final class EditVideoParams {
     private Boolean enablePromptExpansion;
     private Boolean watermark;
     private Integer seed;
-    private Boolean enableSafetyChecker;
     private Boolean audio;
     private Boolean multiShots;
 
@@ -192,12 +188,6 @@ public final class EditVideoParams {
     /** Sets the random seed. */
     public Builder seed(int value) {
       this.seed = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 
